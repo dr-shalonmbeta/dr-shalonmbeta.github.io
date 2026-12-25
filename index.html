@@ -14,8 +14,8 @@
 <script>try{var s=localStorage.getItem("theme");if(s)document.documentElement.dataset.theme=s}catch(e){}</script>
 <style>
 @font-face{font-family:Geist;src:url(geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{--bg:#0c111c;--card:#141b29;--menu:#171d29;--pill:#1f2f44;--line:#253044;--text:#f2f5fa;--soft:#9eabbf;--blue:#6f9bff;--btn:#2f62f0;--gold:#f0c36a;--grain:#182133;--ok:#6fd6a4;--bad:#ff9a8f;color-scheme:dark}
-[data-theme=light]{--bg:#fbfcfe;--card:#fff;--menu:#fff;--pill:#e5edff;--line:#dbe3ef;--text:#0c1a38;--soft:#52617a;--blue:#1f50d8;--btn:#1f50d8;--gold:#a66a00;--grain:#e6edf8;--ok:#0b7a4b;--bad:#bd3526;color-scheme:light}
+:root{--bg:#0c111c;--card:#141b29;--menu:#171d29;--pill:#1f2f44;--line:#253044;--text:#f2f5fa;--soft:#9eabbf;--blue:#6f9bff;--btn:#2f62f0;--gold:#f0c36a;--grain:#182133;--band:#101725;--fig:#0f1624;--ok:#6fd6a4;--bad:#ff9a8f;color-scheme:dark}
+[data-theme=light]{--bg:#fbfcfe;--card:#fff;--menu:#fff;--pill:#e5edff;--line:#dbe3ef;--text:#0c1a38;--soft:#52617a;--blue:#1f50d8;--btn:#1f50d8;--gold:#a66a00;--grain:#e6edf8;--band:#f1f5fc;--fig:#f8faff;--ok:#0b7a4b;--bad:#bd3526;color-scheme:light}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:104px}
 body{margin:0;background:var(--bg);color:var(--text);font:400 1.0625rem/1.6 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased;transition:background-color .25s,color .25s}
@@ -53,10 +53,24 @@ h1 span{display:block}
 .btn:hover{border-color:var(--blue)}
 .btn.main{background:var(--btn);border-color:var(--btn);color:#fff}.btn.main:hover{filter:brightness(1.1)}
 /* sections */
-section{padding:clamp(72px,10vw,128px) 0 0}
-.top{display:grid;gap:18px;margin-bottom:48px}.top p{max-width:40em;font-size:1.15rem;color:var(--soft)}
-.three{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
-.three li{border-top:2px solid var(--blue);padding-top:20px}.three p{margin-top:8px;color:var(--soft)}
+section{padding:clamp(80px,10vw,136px) 0}
+.band{background:var(--band);border-block:1px solid var(--line)}
+#ai-evaluation,#projects,#skills{padding-top:clamp(80px,10vw,136px)}
+.top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px 64px;align-items:end;margin-bottom:52px}.top p{font-size:1.15rem;color:var(--soft)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px}
+.sub{font-size:1.6rem;letter-spacing:-.03em;margin:72px 0 24px}
+/* research */
+.watch{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);overflow:hidden}
+.watch .plot{padding:32px 28px 20px;border-right:1px solid var(--line)}
+.watch svg{display:block;width:100%;overflow:visible}.watch svg text{font:500 13px Geist,sans-serif;fill:var(--soft)}
+.say{padding:36px;display:flex;flex-direction:column}
+.say output{font-size:clamp(2.4rem,4vw,3.3rem);line-height:1;letter-spacing:-.05em;font-weight:600;font-variant-numeric:tabular-nums}
+.say label{color:var(--soft)}.say input{width:100%;height:44px;margin:14px 0 18px;accent-color:var(--btn);cursor:pointer}
+#slide{-webkit-appearance:none;appearance:none;background:none}#slide::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--blue) var(--at,25%),var(--line) 0)}#slide::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}#slide::-moz-range-progress{height:6px;border-radius:3px;background:var(--blue)}#slide::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:var(--blue);border:4px solid var(--card)}#slide::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--blue);border:4px solid var(--card)}
+#verdict{font-size:1.2rem;line-height:1.4;font-weight:500;min-height:4.2em}
+.key{margin-top:auto;padding-top:24px;display:grid;gap:8px;color:var(--soft);font-size:.95rem}.key li{display:flex;gap:10px;align-items:center}.key i{flex:none;width:22px;height:4px;border-radius:2px;background:var(--blue)}.key .g{background:var(--gold)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:56px}
+.three p{margin-top:8px;color:var(--soft)}.three h3{font-size:1.4rem;letter-spacing:-.025em}
 /* AI */
 .ai{background:#0a2468;color:#fff;border-radius:32px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:center}
 .ai p{color:#c6d5ff;margin-top:20px}.ai a{color:#fff;text-underline-offset:4px}
@@ -64,61 +78,104 @@ section{padding:clamp(72px,10vw,128px) 0 0}
 .test{background:#061a50;border-radius:22px;padding:clamp(20px,3vw,32px);min-width:0}
 .test p{margin:0}
 .eq{font:italic 400 clamp(1.3rem,2.3vw,1.7rem)/1.3 "Cambria Math",Cambria,"Times New Roman",serif;color:#fff!important;margin:6px 0 24px!important}
-.eq i,.pick i{font-style:normal}
 .pick{display:grid;gap:8px;margin:10px 0 22px}
 .pick button{font:italic 400 1.2rem/1.3 "Cambria Math",Cambria,"Times New Roman",serif;text-align:left;color:#fff;background:none;border:1px solid #3557b0;border-radius:12px;padding:12px 16px;min-height:50px;cursor:pointer}
 .pick button:hover{border-color:#9db8ff}.pick button[aria-pressed=true]{background:#1b45b8;border-color:#9db8ff}
 .res{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid #2c4a9a;padding-top:20px}
 .res strong{display:block;font-size:1.1rem;font-weight:600;color:#fff}.res .y{color:#8ef0be}.res .n{color:#ffb3a9}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding-top:56px}
+.steps li::before{content:counter(s);position:absolute;top:0;left:0;width:38px;height:38px;border-radius:50%;background:var(--pill);color:var(--text);display:grid;place-items:center;font-weight:600}
+.steps li:not(:last-child)::after{content:"";position:absolute;top:18px;left:50px;right:-20px;height:2px;background:var(--line)}
+.steps p{margin-top:6px;color:var(--soft)}
 /* roles */
-.roles{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
-.roles li{padding:32px 40px 32px 0;border-bottom:1px solid var(--line)}
-.roles li:nth-child(even){padding:32px 0 32px 40px;border-left:1px solid var(--line)}
-.roles h3{font-size:1.5rem;letter-spacing:-.025em}.roles p{margin-top:8px;color:var(--soft)}
+.roles details{border-top:1px solid var(--line)}.roles details:last-child{border-bottom:1px solid var(--line)}
+.roles summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:28px 0}
+.roles summary::-webkit-details-marker{display:none}
+.roles h3{font-size:clamp(1.5rem,3.2vw,2.3rem);letter-spacing:-.04em;line-height:1.15;color:var(--soft);transition:color .15s}
+.roles summary:hover h3,.roles [open] h3{color:var(--text)}
+.roles summary svg{flex:none;width:44px;height:44px;padding:12px;border-radius:50%;background:var(--card);border:1px solid var(--line);stroke:currentColor;stroke-width:2.4;stroke-linecap:round;fill:none}
+.roles [open] summary svg{background:var(--btn);border-color:var(--btn);color:#fff}.roles [open] .v{display:none}
+.in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 64px;padding:0 68px 38px 0}
+.in p{color:var(--soft);font-size:1.12rem}.in strong{display:block;margin-bottom:8px;font-weight:600}
+.in li+li{margin-top:4px}.in a{color:var(--blue);text-underline-offset:4px}
 /* projects */
-.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
-.p{grid-column:span 2;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;text-decoration:none;transition:border-color .15s}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+.p{grid-column:span 2;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;text-decoration:none;transition:border-color .15s}
 .p.big{grid-column:span 3}
+.p.lead1{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
 .p:hover{border-color:var(--blue)}.p:hover h3{color:var(--blue)}
-.p svg{display:block;width:100%;height:auto;border-bottom:1px solid var(--line);background:var(--bg)}
-.p div{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
-.p p{margin:8px 0 20px;color:var(--soft)}.p small{margin-top:auto;font-size:.92rem;font-weight:500}
-.p svg text{font:500 13px Geist,sans-serif;fill:var(--soft)}.p .v{fill:var(--text);font-weight:600}
-.p .narrow{display:none}
-.note{margin-top:24px;color:var(--soft);font-size:.95rem}
+.fig{background:var(--fig);border-bottom:1px solid var(--line);display:grid;align-items:center}
+.lead1 .fig{border:0;border-right:1px solid var(--line);padding:20px 12px}
+.p svg{display:block;width:100%;height:auto}
+.body{padding:26px 28px 28px;display:flex;flex-direction:column;flex:1}
+.lead1 .body{padding:44px;justify-content:center}.lead1 h3{font-size:2rem;letter-spacing:-.04em}.lead1 p{font-size:1.12rem}.lead1 small{margin-top:0!important}
+.big h3{font-size:1.5rem;letter-spacing:-.03em}
+.p p{margin:10px 0 24px;color:var(--soft)}.p small{margin-top:auto;font-size:.95rem;font-weight:500}
+.p svg text{font:500 13px Geist,sans-serif;fill:var(--soft)}.p svg .v{fill:var(--text);font-weight:600}
+.note{margin-top:28px;color:var(--soft);font-size:.95rem}
 /* experience */
-.time li{display:grid;grid-template-columns:200px 1fr;gap:8px 40px;padding:30px 0;border-top:1px solid var(--line)}
-.time li:last-child{border-bottom:1px solid var(--line)}
-.time span{color:var(--soft);font-variant-numeric:tabular-nums}
-.time h3{font-size:1.45rem;letter-spacing:-.025em}.time p{color:var(--soft);margin-top:6px;max-width:44em}.time .org{color:var(--blue);font-weight:500;margin-top:2px}
-.sub{font-size:1.6rem;letter-spacing:-.03em;margin:64px 0 24px}
+.time{position:relative}
+.time>li{display:grid;grid-template-columns:190px minmax(0,1fr);gap:0 72px;position:relative;padding-bottom:28px}
+.time>li::before{content:"";position:absolute;left:225px;top:38px;bottom:-38px;width:2px;background:var(--line)}
+.time>li:last-child{padding-bottom:0}.time>li:last-child::before{display:none}
+.time>li::after{content:"";position:absolute;left:217px;top:30px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:4px solid var(--blue)}
+.time>li.now::after{background:var(--blue);box-shadow:0 0 0 6px color-mix(in srgb,var(--blue) 24%,transparent)}
+.time .when{padding-top:26px;font-size:1.12rem;font-weight:500;color:var(--soft);font-variant-numeric:tabular-nums}
+.now .when{color:var(--text)}
+.time .card{padding:26px 30px 28px}
+.time h3{font-size:1.5rem;letter-spacing:-.03em}.org{color:var(--blue);font-weight:500;margin:3px 0 14px}
+.time .card li{padding-left:18px;position:relative;color:var(--soft);max-width:44em}.time .card li+li{margin-top:7px}
+.time .card li::before{content:"";position:absolute;left:0;top:.66em;width:6px;height:6px;border-radius:50%;background:var(--line)}
+.edu{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:20px}
+.edu li{padding:28px 30px}.edu h3{font-size:1.4rem;letter-spacing:-.025em}.edu p{color:var(--soft);margin-top:6px}
+.edu .phd{background:#0a2468;border-color:#0a2468;color:#fff}.edu .phd p{color:#c6d5ff}
 /* skills */
-.sk{display:grid;grid-template-columns:repeat(2,1fr);gap:40px 64px}
-.sk ul{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.sk li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 13px;font-size:.98rem}
+.sk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+.sk>div{grid-column:span 2;padding:28px 30px 30px}.sk>.w3{grid-column:span 3}.sk>.w6{grid-column:1/-1}
+.sk h3{font-size:1.3rem}
+.sk ul{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.sk li{background:var(--pill);border-radius:10px;padding:7px 13px;font-size:.98rem;font-weight:500}
+.lang{margin-top:12px}
+.lang>div{display:grid;grid-template-columns:230px minmax(0,1fr);gap:4px 32px;align-items:baseline;padding:15px 0;border-top:1px solid var(--line)}
+.lang>div:first-child{border:0}
+.lang dt{font-size:clamp(1.5rem,2.6vw,2rem);letter-spacing:-.04em;font-weight:600;line-height:1.2}.lang dd{color:var(--soft)}
 /* certs */
 .cert{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.cert li{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 28px;display:grid;grid-template-columns:1fr auto;gap:4px 20px}
-.cert span{color:var(--blue);font-weight:600;font-variant-numeric:tabular-nums}.cert p{color:var(--soft);grid-column:1}
-.more{display:grid;grid-template-columns:1fr 1fr;gap:20px 64px;margin-top:40px}.more p{color:var(--soft);margin-top:6px}
-/* contact */
-.end{text-align:center;padding-bottom:clamp(72px,10vw,120px)}
-.end p{color:var(--soft);font-size:1.15rem;margin:18px auto 0;max-width:34em}.end .act{justify-content:center}
+.cert li{padding:30px;display:flex;flex-direction:column;min-height:210px}
+.cert span{font-size:2.6rem;line-height:1;letter-spacing:-.055em;font-weight:600;color:var(--blue);font-variant-numeric:tabular-nums}
+.cert h3{margin-top:auto;padding-top:32px;font-size:1.4rem;letter-spacing:-.025em}.cert p{color:var(--soft);margin-top:4px}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:48px 64px;margin-top:64px}.more h3{font-size:1.4rem;margin-bottom:12px}
+.more li{display:flex;justify-content:space-between;gap:24px;padding:14px 0;border-top:1px solid var(--line)}.more span{color:var(--soft);font-variant-numeric:tabular-nums}
+/* contact: add a channel by copying one <li> in .ways */
+.end{background:#0a2468;color:#fff;border-radius:32px;padding:clamp(32px,6vw,80px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px 72px;align-items:center}
+.end p{color:#c6d5ff;font-size:1.15rem;margin-top:16px}
+.end :focus-visible{outline-color:#fff}
+.ways li{border-top:1px solid #3557b0}.ways li:last-child{border-bottom:1px solid #3557b0}
+.ways a{display:flex;align-items:center;gap:20px;padding:24px 4px;text-decoration:none}
+.ways a>svg{flex:none;width:30px;height:30px;fill:#fff}
+.ways strong{display:block;font-size:1.4rem;letter-spacing:-.025em;font-weight:600;line-height:1.3}.ways span{color:#c6d5ff}
+.ways b{margin-left:auto;background:#fff;color:#0a2468;border-radius:12px;padding:10px 20px;font-weight:600}
+.ways a:hover b{background:#d5e1ff}
 footer{border-top:1px solid var(--line);padding:26px 0;color:var(--soft);font-size:.95rem}
 @media(max-width:860px){
  .wrap{width:calc(100% - 40px)}
  .bar>div{width:calc(100% - 24px)}nav{flex:1}
- .three,.ai,.roles,.sk,.cert,.more{grid-template-columns:minmax(0,1fr)}
- .roles li,.roles li:nth-child(even){padding:26px 0;border-left:0}
- .p,.p.big{grid-column:1/-1}
- .p.big svg:not(.narrow) text{font-size:21px}.p .narrow{display:block}.p .full{display:none}
- .time li{grid-template-columns:1fr}
  .hero .wrap{padding-bottom:64px}.hero img{width:80px;height:80px}
  #flow{-webkit-mask:linear-gradient(#000 26%,transparent 44%);mask:linear-gradient(#000 26%,transparent 44%)}
  .hero .wrap{padding-top:250px}.hero{min-height:0}
- .ai{border-radius:24px;margin-inline:-8px}
+ .top,.watch,.three,.ai,.in,.cert,.more,.edu,.end,.p.lead1{grid-template-columns:minmax(0,1fr)}
+ .top{margin-bottom:36px}.three{gap:28px;margin-top:40px}
+ .watch .plot{border-right:0;border-bottom:1px solid var(--line);padding:24px 16px 14px}.say{padding:26px 24px}#verdict{min-height:0}
+ .steps{grid-template-columns:minmax(0,1fr);gap:0}.steps li{padding:4px 0 28px 58px}.steps li:not(:last-child)::after{top:46px;left:18px;right:auto;bottom:8px;width:2px;height:auto}
+ .in{padding:0 0 30px}.roles summary{padding:22px 0}
+ .p,.p.big{grid-column:1/-1}.lead1 .fig{border-right:0;border-bottom:1px solid var(--line);padding:0}.lead1 .body{padding:26px 28px 28px}.lead1 h3{font-size:1.5rem}
+ .p .wide text{font-size:21px}
+ .time>li{grid-template-columns:minmax(0,1fr);padding:0 0 32px 34px}.time>li::before{left:8px;top:14px;bottom:-14px}.time>li::after{left:0;top:6px}.time .when{padding:0 0 12px}.time .card{padding:22px}
+ .sk>div,.sk>.w3{grid-column:1/-1;padding:24px}.lang>div{grid-template-columns:minmax(0,1fr)}
+ .cert li{min-height:0}.ai,.end{border-radius:24px;margin-inline:-8px}
 }
-@media(min-width:861px) and (max-width:1080px){.p{grid-column:span 3}}
+@media(min-width:861px) and (max-width:1080px){.p:not(.lead1),.sk>div:not(.w6){grid-column:span 3}.p:nth-child(6){grid-column:1/-1}.steps{grid-template-columns:1fr 1fr}.steps li::after{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -136,67 +193,84 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--soft);font-si
 <div class="act"><a class="btn main" href="#projects">View projects</a><a class="btn" href="https://github.com/dr-shalonmbeta">Open GitHub</a></div>
 </div></div>
 
-<section id="research" class="wrap"><div class="top"><h2>Is the physics strange, or did we stop watching too soon?</h2><p>That question links my doctoral research at the University of Edinburgh to my work in geothermal energy and climate.</p></div>
+<section id="research"><div class="wrap"><div class="top"><h2>Is the physics strange, or did we stop watching too soon?</h2><p>That question links my doctoral research at the University of Edinburgh to my work in geothermal energy and climate. Move the slider to see it.</p></div>
+<div class="card watch"><div class="plot"><svg id="plot" role="img" aria-label="Spreading rate against observation time for two simulated particles. They agree at short times and separate at long times."><g id="axes"></g><path id="bandA" fill="var(--blue)" opacity=".18"/><path id="bandB" fill="var(--gold)" opacity=".2"/><g fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path id="lineA" stroke="var(--blue)"/><path id="lineB" stroke="var(--gold)"/></g><circle id="dotA" r="6" fill="var(--blue)"/><circle id="dotB" r="6" fill="var(--gold)"/></svg></div>
+<div class="say"><label for="slide">Time watched</label><output id="time" for="slide"></output><input id="slide" type="range" min="1" max="26" value="7"><p id="verdict" aria-live="polite"></p>
+<ul class="key"><li><i></i>Pauses of any length</li><li><i class="g"></i>Pauses with an upper limit</li><li>Height shows how fast each spreads. 1.0 is ordinary diffusion.</li></ul></div></div>
 <ul class="three">
 <li><h3>Disordered media</h3><p>Particles that get trapped can seem to spread too slowly. I work out when that effect is real and when it only reflects a short observation.</p></li>
 <li><h3>Geothermal wells</h3><p>Pressure, temperature and tracer records show how wells connect underground, and how sure we can be about it.</p></li>
 <li><h3>Seasonal rainfall</h3><p>East African forecasts, scored against what happened, with every test year kept out of its own calibration.</p></li>
-</ul></section>
+</ul></div></section>
 
-<section id="ai-evaluation" class="wrap"><div class="ai"><div><h2>A right answer can look wrong</h2>
+<section id="ai-evaluation" class="band"><div class="wrap"><div class="ai"><div><h2>A right answer can look wrong</h2>
 <p>I design physics problems that test whether AI models can derive a result, turn it into code, and notice when a plausible number breaks a physical law.</p>
 <p>A fair grader checks the meaning, not the spelling. Try an answer and compare.</p>
 <p><a href="https://github.com/dr-shalonmbeta/physics-answer-audit">See the grader’s code</a></p></div>
 <div class="test"><p>Energy of a particle in a box</p><p class="eq">E = n²π²ħ² / 2ma²</p><p id="pl">Choose an answer</p>
 <div class="pick" role="group" aria-labelledby="pl"><button type="button" aria-pressed="true">(nπħ / a)² / 2m</button><button type="button" aria-pressed="false">n²π²ħ² / ma²</button><button type="button" aria-pressed="false">n²π²ħ² / 2ma</button></div>
-<div class="res" aria-live="polite"><p>Text match<strong class="n">Wrong</strong></p><p>Physics check<strong id="phys" class="y">Correct</strong></p><p id="why" style="grid-column:1/-1;min-height:3.2em"></p></div></div></div></section>
+<div class="res" aria-live="polite"><p>Text match<strong class="n">Wrong</strong></p><p>Physics check<strong id="phys" class="y">Correct</strong></p><p id="why" style="grid-column:1/-1;min-height:3.2em"></p></div></div></div>
+<h3 class="sub">How I build an evaluation</h3><ol class="steps" style="list-style:none;margin:0;padding:0">
+<li><h3>Write the problem</h3><p>It asks for a derivation, working code and an interpretation.</p></li>
+<li><h3>Solve it independently</h3><p>Eigenfunction expansions and numerical solutions have to agree.</p></li>
+<li><h3>Set the tolerance</h3><p>Only after checking units, normalisation and limiting cases.</p></li>
+<li><h3>Try to fool the scoring</h3><p>Unstable time steps and sign errors must fail. Equivalent answers must pass.</p></li></ol></div></section>
 
-<section id="roles" class="wrap"><div class="top"><h2>Roles I work in</h2></div><ul class="roles">
-<li><h3>Lecturer and supervisor</h3><p>Mathematical methods, statistical physics and computational physics, plus undergraduate projects.</p></li>
-<li><h3>Reservoir and heat-transport modeller</h3><p>Well tests, tracer returns and recharge scenarios, reported with the range the data allow.</p></li>
-<li><h3>Forecast verification scientist</h3><p>Seasonal rainfall forecasts scored by season and region, with sparse coverage made visible.</p></li>
-<li><h3>AI evaluator for physics and maths</h3><p>Graduate-level problems, worked solutions and automated scoring that accepts equivalent answers.</p></li>
-</ul></section>
+<section id="roles"><div class="wrap"><div class="top"><h2>Roles I work in</h2><p>Four kinds of work, one habit: say what the data show and what they can’t.</p></div><div class="roles">
+<details name="role" open><summary><h3>Lecturer and supervisor</h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14"/><path class="v" d="M10 3v14"/></svg></summary><div class="in"><p>I teach mathematical methods, statistical physics and computational physics. Students derive a result on paper, then test it numerically and defend what the numbers show.</p><div><strong>Student projects I supervise</strong><ul><li>Heat transfer</li><li>Random walks</li><li>Wave mechanics</li></ul></div></div></details>
+<details name="role"><summary><h3>Reservoir and heat-transport modeller</h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14"/><path class="v" d="M10 3v14"/></svg></summary><div class="in"><p>I read pressure, temperature and tracer records to assess how geothermal wells connect, compare recharge scenarios, and report the range of outcomes the data allow.</p><div><strong>Related projects</strong><ul><li><a href="https://github.com/dr-shalonmbeta/tracer-returns">tracer-returns</a></li><li><a href="https://github.com/dr-shalonmbeta/borehole-recovery-bayes">borehole-recovery-bayes</a></li><li><a href="https://github.com/dr-shalonmbeta/radial-fv-verify">radial-fv-verify</a></li></ul></div></div></details>
+<details name="role"><summary><h3>Forecast verification scientist</h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14"/><path class="v" d="M10 3v14"/></svg></summary><div class="in"><p>I score seasonal rainfall forecasts by season and region against observations and climatology, and map where sparse stations limit confidence in the result.</p><div><strong>Related project</strong><ul><li><a href="https://github.com/dr-shalonmbeta/seasonal-verify">seasonal-verify</a></li></ul></div></div></details>
+<details name="role"><summary><h3>AI evaluator for physics and maths</h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14"/><path class="v" d="M10 3v14"/></svg></summary><div class="in"><p>I design graduate-level problems, worked solutions and automated scoring that accepts equivalent answers and catches plausible ones that break a physical law.</p><div><strong>Related project</strong><ul><li><a href="https://github.com/dr-shalonmbeta/physics-answer-audit">physics-answer-audit</a></li></ul></div></div></details>
+</div></div></section>
 
-<section id="projects" class="wrap"><div class="top"><h2>Projects</h2><p>Six open-source tools. Each drawing shows what the project finds or solves.</p></div>
+<section id="projects" class="band"><div class="wrap"><div class="top"><h2>Six projects, each built around one question</h2><p>All open source, all tested. Each drawing shows what the project finds or solves.</p></div>
 <div class="grid">
-<a class="p big" href="https://github.com/dr-shalonmbeta/physics-answer-audit"><svg viewBox="0 0 600 220" role="img" aria-label="On a hand-written demonstration set, text matching accepts 17%, equivalence checking 67%, and equivalence with a sound derivation 50%."><g transform="translate(36 40)"><text y="12">Text match</text><rect x="190" width="290" height="16" rx="8" fill="var(--grain)"/><rect x="190" width="49" height="16" rx="8" fill="var(--bad)"/><text class="v" x="496" y="13">17%</text><text y="72">Same physics</text><rect x="190" y="60" width="290" height="16" rx="8" fill="var(--grain)"/><rect x="190" y="60" width="194" height="16" rx="8" fill="var(--blue)"/><text class="v" x="496" y="73">67%</text><text y="132">Sound working</text><rect x="190" y="120" width="290" height="16" rx="8" fill="var(--grain)"/><rect x="190" y="120" width="145" height="16" rx="8" fill="var(--gold)"/><text class="v" x="496" y="133">50%</text></g></svg><div><h3>physics-answer-audit</h3><p>Is the AI’s answer wrong, or is the grader? Checks equivalence, units, references and every step of a derivation. Shown: answers accepted in a hand-written demo set.</p><small>Python, SymPy</small></div></a>
-<a class="p big" href="https://github.com/dr-shalonmbeta/ctrw-finite-time"><svg viewBox="0 0 600 220" role="img" aria-label="Two simulated particles spread alike at first, then separate over longer times."><g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.0 138.5L41.6 147.0L63.2 152.7L84.6 160.9L106.2 166.7L127.8 169.1L149.2 174.5L170.8 176.9L192.4 176.9L213.8 173.8L235.4 171.8L257.0 170.4L278.4 169.4L300.0 170.4L321.6 168.7L343.0 168.4L364.6 167.7L386.2 170.4L407.6 175.9L429.2 176.5L450.8 174.8L472.2 174.5L493.8 177.6L515.4 179.6L536.8 177.6L558.4 173.8L580.0 175.2" stroke="var(--blue)"/><path d="M20.0 137.1L41.6 144.2L63.2 150.0L84.6 156.8L106.2 160.9L127.8 163.6L149.2 166.7L170.8 168.0L192.4 164.6L213.8 157.5L235.4 150.4L257.0 140.5L278.4 133.7L300.0 123.2L321.6 109.6L343.0 94.6L364.6 78.3L386.2 67.7L407.6 61.3L429.2 60.6L450.8 56.5L472.2 49.7L493.8 42.9L515.4 37.8L536.8 37.1L558.4 37.8L580.0 36.1" stroke="var(--gold)"/></g><text x="580" y="92" text-anchor="end">returns to normal</text><text x="580" y="154" text-anchor="end">stays slow</text></svg><div><h3>ctrw-finite-time</h3><p>Is diffusion really unusual, or was it observed too briefly? Two walks look the same until you watch for long enough.</p><small>Python, Numba</small></div></a>
-<a class="p" href="https://github.com/dr-shalonmbeta/tracer-returns"><svg viewBox="0 0 300 130" role="img" aria-label="A two-peaked tracer return made from a fast and a slow flow path."><path d="M10.0 118.0L13.7 118.0L17.5 118.0L21.2 115.6L24.9 95.2L28.7 56.4L32.4 28.0L36.1 24.0L39.9 37.6L43.6 57.3L47.3 75.5L51.1 89.1L54.8 97.7L58.5 102.0L62.3 103.0L66.0 101.9L69.7 99.4L73.5 96.4L77.2 93.3L80.9 90.6L84.7 88.5L88.4 87.1L92.1 86.4L95.9 86.2L99.6 86.5L103.3 87.1L107.1 87.9L110.8 88.8L114.5 89.8L118.3 90.8L122.0 91.7L125.7 92.7L129.5 93.6L133.2 94.5L136.9 95.4L140.7 96.4L144.4 97.5L148.1 98.7L151.9 100.0L155.6 101.4L159.3 102.8L163.1 104.3L166.8 105.8L170.5 107.2L174.3 108.4L178.0 109.6L181.7 110.6L185.5 111.5L189.2 112.3L192.9 113.0L196.7 113.5L200.4 114.0L204.1 114.4L207.9 114.7L211.6 115.0L215.3 115.3L219.1 115.5L222.8 115.7L226.5 115.9L230.3 116.1L234.0 116.3L237.7 116.5L241.5 116.6L245.2 116.8L248.9 116.9L252.7 117.1L256.4 117.2L260.1 117.3L263.9 117.4L267.6 117.5L271.3 117.6L275.1 117.6L278.8 117.7L282.5 117.7L286.3 117.7L290.0 117.8L290 118L10 118Z" fill="var(--blue)" opacity=".18"/><g fill="none" stroke-width="2.5"><path d="M10.0 118.0L13.7 118.0L17.5 118.0L21.2 115.6L24.9 95.2L28.7 56.4L32.4 28.0L36.1 24.0L39.9 37.7L43.6 57.6L47.3 76.4L51.1 91.0L54.8 101.3L58.5 108.0L62.3 112.2L66.0 114.7L69.7 116.2L73.5 117.0L77.2 117.5L80.9 117.7L84.7 117.9L88.4 117.9L92.1 118.0L95.9 118.0L99.6 118.0L103.3 118.0L107.1 118.0L110.8 118.0L114.5 118.0L118.3 118.0L122.0 118.0L125.7 118.0L129.5 118.0L133.2 118.0L136.9 118.0L140.7 118.0L144.4 118.0L148.1 118.0L151.9 118.0L155.6 118.0L159.3 118.0L163.1 118.0L166.8 118.0L170.5 118.0L174.3 118.0L178.0 118.0L181.7 118.0L185.5 118.0L189.2 118.0L192.9 118.0L196.7 118.0L200.4 118.0L204.1 118.0L207.9 118.0L211.6 118.0L215.3 118.0L219.1 118.0L222.8 118.0L226.5 118.0L230.3 118.0L234.0 118.0L237.7 118.0L241.5 118.0L245.2 118.0L248.9 118.0L252.7 118.0L256.4 118.0L260.1 118.0L263.9 118.0L267.6 118.0L271.3 118.0L275.1 118.0L278.8 118.0L282.5 118.0L286.3 118.0L290.0 118.0" stroke="var(--gold)" stroke-dasharray="5 5"/><path d="M10.0 118.0L13.7 118.0L17.5 118.0L21.2 118.0L24.9 118.0L28.7 118.0L32.4 118.0L36.1 118.0L39.9 117.9L43.6 117.7L47.3 117.2L51.1 116.1L54.8 114.4L58.5 112.0L62.3 108.8L66.0 105.2L69.7 101.2L73.5 97.3L77.2 93.8L80.9 90.9L84.7 88.7L88.4 87.2L92.1 86.4L95.9 86.2L99.6 86.5L103.3 87.1L107.1 87.9L110.8 88.8L114.5 89.8L118.3 90.8L122.0 91.7L125.7 92.7L129.5 93.6L133.2 94.5L136.9 95.4L140.7 96.4L144.4 97.5L148.1 98.7L151.9 100.0L155.6 101.4L159.3 102.8L163.1 104.3L166.8 105.8L170.5 107.2L174.3 108.4L178.0 109.6L181.7 110.6L185.5 111.5L189.2 112.3L192.9 113.0L196.7 113.5L200.4 114.0L204.1 114.4L207.9 114.7L211.6 115.0L215.3 115.3L219.1 115.5L222.8 115.7L226.5 115.9L230.3 116.1L234.0 116.3L237.7 116.5L241.5 116.6L245.2 116.8L248.9 116.9L252.7 117.1L256.4 117.2L260.1 117.3L263.9 117.4L267.6 117.5L271.3 117.6L275.1 117.6L278.8 117.7L282.5 117.7L286.3 117.7L290.0 117.8" stroke="var(--soft)" stroke-dasharray="5 5"/><path d="M10.0 118.0L13.7 118.0L17.5 118.0L21.2 115.6L24.9 95.2L28.7 56.4L32.4 28.0L36.1 24.0L39.9 37.6L43.6 57.3L47.3 75.5L51.1 89.1L54.8 97.7L58.5 102.0L62.3 103.0L66.0 101.9L69.7 99.4L73.5 96.4L77.2 93.3L80.9 90.6L84.7 88.5L88.4 87.1L92.1 86.4L95.9 86.2L99.6 86.5L103.3 87.1L107.1 87.9L110.8 88.8L114.5 89.8L118.3 90.8L122.0 91.7L125.7 92.7L129.5 93.6L133.2 94.5L136.9 95.4L140.7 96.4L144.4 97.5L148.1 98.7L151.9 100.0L155.6 101.4L159.3 102.8L163.1 104.3L166.8 105.8L170.5 107.2L174.3 108.4L178.0 109.6L181.7 110.6L185.5 111.5L189.2 112.3L192.9 113.0L196.7 113.5L200.4 114.0L204.1 114.4L207.9 114.7L211.6 115.0L215.3 115.3L219.1 115.5L222.8 115.7L226.5 115.9L230.3 116.1L234.0 116.3L237.7 116.5L241.5 116.6L245.2 116.8L248.9 116.9L252.7 117.1L256.4 117.2L260.1 117.3L263.9 117.4L267.6 117.5L271.3 117.6L275.1 117.6L278.8 117.7L282.5 117.7L286.3 117.7L290.0 117.8" stroke="var(--blue)"/></g></svg><div><h3>tracer-returns</h3><p>Does a second flow path between wells earn its extra parameters?</p><small>Python, SciPy</small></div></a>
-<a class="p" href="https://github.com/dr-shalonmbeta/radial-fv-verify"><svg viewBox="0 0 300 130" role="img" aria-label="Rings of equal pressure around a well, closer together near it."><g fill="none" stroke="var(--blue)" stroke-width="2"><circle cx="150" cy="65" r="12"/><circle cx="150" cy="65" r="19"/><circle cx="150" cy="65" r="30"/><circle cx="150" cy="65" r="48"/><circle cx="150" cy="65" r="77" opacity=".75"/><circle cx="150" cy="65" r="123" opacity=".5"/></g><circle cx="150" cy="65" r="6" fill="var(--gold)"/></svg><div><h3>radial-fv-verify</h3><p>Does a flow solver match the exact answer, even where rock changes suddenly?</p><small>C++17</small></div></a>
-<a class="p" href="https://github.com/dr-shalonmbeta/seasonal-verify"><svg viewBox="0 0 300 130" role="img" aria-label="With data leakage, noise appears to have skill of plus 0.097. Without leakage it scores minus 0.131."><path d="M30 56H270" stroke="var(--line)" stroke-width="2"/><rect x="70" y="24" width="56" height="32" rx="5" fill="var(--gold)"/><rect x="174" y="56" width="56" height="43" rx="5" fill="var(--blue)"/><text class="v" x="98" y="17" text-anchor="middle">+0.097</text><text class="v" x="202" y="118" text-anchor="middle">−0.131</text><text x="98" y="76" text-anchor="middle">leaky</text><text x="202" y="48" text-anchor="middle">honest</text></svg><div><h3>seasonal-verify</h3><p>How much forecast skill is only data leakage? Here, pure noise looks skilful until it is tested honestly.</p><small>Python, NumPy</small></div></a>
-<a class="p big" style="grid-column:1/-1" href="https://github.com/dr-shalonmbeta/borehole-recovery-bayes"><svg class="narrow" viewBox="0 0 300 150" aria-hidden="true"><path d="M20 80H280" stroke="var(--gold)" stroke-width="2" stroke-dasharray="5 5"/><text x="280" y="24" text-anchor="end">true value, 240 °C</text><g stroke="var(--blue)" stroke-width="8" stroke-linecap="round"><path d="M50 24V103M117 61V94M184 73V90M251 77V86"/></g><g fill="var(--text)"><circle cx="50" cy="65" r="5"/><circle cx="117" cy="78" r="5"/><circle cx="184" cy="81" r="5"/><circle cx="251" cy="82" r="5"/></g><g text-anchor="middle"><text x="50" y="136">6 h</text><text x="117" y="136">12 h</text><text x="184" y="136">24 h</text><text x="251" y="136">72 h</text></g></svg><svg class="full" viewBox="0 0 1160 190" role="img" aria-label="Estimates of rock temperature narrow around the true 240 degrees as a well is watched for 6, 12, 24 and 72 hours."><path d="M60 92H1100" stroke="var(--gold)" stroke-width="2" stroke-dasharray="6 6"/><text x="60" y="80">true temperature, 240 °C</text><g stroke="var(--blue)" stroke-width="10" stroke-linecap="round"><path d="M340 36V115M560 73V106M780 85V102M1000 89V98"/></g><g fill="var(--text)"><circle cx="340" cy="77" r="7"/><circle cx="560" cy="90" r="7"/><circle cx="780" cy="93" r="7"/><circle cx="1000" cy="94" r="7"/></g><g text-anchor="middle"><text x="340" y="162">6 hours</text><text x="560" y="162">12 hours</text><text x="780" y="162">24 hours</text><text x="1000" y="162">72 hours</text></g></svg><div><h3>borehole-recovery-bayes</h3><p>How long must a well be watched before you know the temperature of the rock? The likely range narrows with time.</p><small>Python, Bayesian inference</small></div></a>
-</div><p class="note">Independent demonstration projects using synthetic data, developed with AI tools.</p></section>
+<a class="p lead1" href="https://github.com/dr-shalonmbeta/physics-answer-audit"><div class="fig"><svg class="wide" viewBox="0 0 600 220" role="img" aria-label="On a hand-written demonstration set, text matching accepts 17%, equivalence checking 67%, and equivalence with a sound derivation 50%."><g transform="translate(36 40)"><text y="12">Text match</text><rect x="190" width="290" height="16" rx="8" fill="var(--grain)"/><rect x="190" width="49" height="16" rx="8" fill="var(--bad)"/><text class="v" x="496" y="13">17%</text><text y="72">Same physics</text><rect x="190" y="60" width="290" height="16" rx="8" fill="var(--grain)"/><rect x="190" y="60" width="194" height="16" rx="8" fill="var(--blue)"/><text class="v" x="496" y="73">67%</text><text y="132">Sound working</text><rect x="190" y="120" width="290" height="16" rx="8" fill="var(--grain)"/><rect x="190" y="120" width="145" height="16" rx="8" fill="var(--gold)"/><text class="v" x="496" y="133">50%</text></g></svg></div><div class="body"><h3>physics-answer-audit</h3><p>Is the AI’s answer wrong, or is the grader? Checks equivalence, units, reference answers and every step of a derivation. The chart shows how many answers each check accepts in a hand-written demo set.</p><small>Python, SymPy</small></div></a>
+<a class="p big" href="https://github.com/dr-shalonmbeta/ctrw-finite-time"><div class="fig"><svg class="wide" viewBox="0 0 600 220" role="img" aria-label="Two simulated particles spread alike at first, then separate over longer times."><g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.0 138.5L41.6 147.0L63.2 152.7L84.6 160.9L106.2 166.7L127.8 169.1L149.2 174.5L170.8 176.9L192.4 176.9L213.8 173.8L235.4 171.8L257.0 170.4L278.4 169.4L300.0 170.4L321.6 168.7L343.0 168.4L364.6 167.7L386.2 170.4L407.6 175.9L429.2 176.5L450.8 174.8L472.2 174.5L493.8 177.6L515.4 179.6L536.8 177.6L558.4 173.8L580.0 175.2" stroke="var(--blue)"/><path d="M20.0 137.1L41.6 144.2L63.2 150.0L84.6 156.8L106.2 160.9L127.8 163.6L149.2 166.7L170.8 168.0L192.4 164.6L213.8 157.5L235.4 150.4L257.0 140.5L278.4 133.7L300.0 123.2L321.6 109.6L343.0 94.6L364.6 78.3L386.2 67.7L407.6 61.3L429.2 60.6L450.8 56.5L472.2 49.7L493.8 42.9L515.4 37.8L536.8 37.1L558.4 37.8L580.0 36.1" stroke="var(--gold)"/></g><text x="580" y="92" text-anchor="end">returns to normal</text><text x="580" y="154" text-anchor="end">stays slow</text></svg></div><div class="body"><h3>ctrw-finite-time</h3><p>Is diffusion really unusual, or was it observed too briefly? The simulation behind the slider above.</p><small>Python, Numba</small></div></a>
+<a class="p big" href="https://github.com/dr-shalonmbeta/borehole-recovery-bayes"><div class="fig"><svg class="wide" viewBox="0 0 600 220" role="img" aria-label="Estimates of rock temperature narrow around the true 240 degrees as a well is watched for 6, 12, 24 and 72 hours."><path d="M40 112H560" stroke="var(--gold)" stroke-width="2.5" stroke-dasharray="7 7"/><text x="560" y="34" text-anchor="end">true value, 240 °C</text><g stroke="var(--blue)" stroke-width="12" stroke-linecap="round"><path d="M110 42V139M235 89V127M360 103V122M485 107V117"/></g><g fill="var(--text)"><circle cx="110" cy="91" r="7"/><circle cx="235" cy="109" r="7"/><circle cx="360" cy="113" r="7"/><circle cx="485" cy="114" r="7"/></g><g text-anchor="middle"><text x="110" y="192">6 hours</text><text x="235" y="192">12 hours</text><text x="360" y="192">24 hours</text><text x="485" y="192">72 hours</text></g></svg></div><div class="body"><h3>borehole-recovery-bayes</h3><p>How long must a well be watched before you know the temperature of the rock? The likely range narrows with time.</p><small>Python, Bayesian inference</small></div></a>
+<a class="p" href="https://github.com/dr-shalonmbeta/tracer-returns"><div class="fig"><svg viewBox="0 0 300 130" role="img" aria-label="A two-peaked tracer return made from a fast and a slow flow path."><path d="M10.0 118.0L13.7 118.0L17.5 118.0L21.2 115.6L24.9 95.2L28.7 56.4L32.4 28.0L36.1 24.0L39.9 37.6L43.6 57.3L47.3 75.5L51.1 89.1L54.8 97.7L58.5 102.0L62.3 103.0L66.0 101.9L69.7 99.4L73.5 96.4L77.2 93.3L80.9 90.6L84.7 88.5L88.4 87.1L92.1 86.4L95.9 86.2L99.6 86.5L103.3 87.1L107.1 87.9L110.8 88.8L114.5 89.8L118.3 90.8L122.0 91.7L125.7 92.7L129.5 93.6L133.2 94.5L136.9 95.4L140.7 96.4L144.4 97.5L148.1 98.7L151.9 100.0L155.6 101.4L159.3 102.8L163.1 104.3L166.8 105.8L170.5 107.2L174.3 108.4L178.0 109.6L181.7 110.6L185.5 111.5L189.2 112.3L192.9 113.0L196.7 113.5L200.4 114.0L204.1 114.4L207.9 114.7L211.6 115.0L215.3 115.3L219.1 115.5L222.8 115.7L226.5 115.9L230.3 116.1L234.0 116.3L237.7 116.5L241.5 116.6L245.2 116.8L248.9 116.9L252.7 117.1L256.4 117.2L260.1 117.3L263.9 117.4L267.6 117.5L271.3 117.6L275.1 117.6L278.8 117.7L282.5 117.7L286.3 117.7L290.0 117.8L290 118L10 118Z" fill="var(--blue)" opacity=".18"/><g fill="none" stroke-width="2.5"><path d="M10.0 118.0L13.7 118.0L17.5 118.0L21.2 115.6L24.9 95.2L28.7 56.4L32.4 28.0L36.1 24.0L39.9 37.7L43.6 57.6L47.3 76.4L51.1 91.0L54.8 101.3L58.5 108.0L62.3 112.2L66.0 114.7L69.7 116.2L73.5 117.0L77.2 117.5L80.9 117.7L84.7 117.9L88.4 117.9L92.1 118.0L95.9 118.0L99.6 118.0L103.3 118.0L107.1 118.0L110.8 118.0L114.5 118.0L118.3 118.0L122.0 118.0L125.7 118.0L129.5 118.0L133.2 118.0L136.9 118.0L140.7 118.0L144.4 118.0L148.1 118.0L151.9 118.0L155.6 118.0L159.3 118.0L163.1 118.0L166.8 118.0L170.5 118.0L174.3 118.0L178.0 118.0L181.7 118.0L185.5 118.0L189.2 118.0L192.9 118.0L196.7 118.0L200.4 118.0L204.1 118.0L207.9 118.0L211.6 118.0L215.3 118.0L219.1 118.0L222.8 118.0L226.5 118.0L230.3 118.0L234.0 118.0L237.7 118.0L241.5 118.0L245.2 118.0L248.9 118.0L252.7 118.0L256.4 118.0L260.1 118.0L263.9 118.0L267.6 118.0L271.3 118.0L275.1 118.0L278.8 118.0L282.5 118.0L286.3 118.0L290.0 118.0" stroke="var(--gold)" stroke-dasharray="5 5"/><path d="M10.0 118.0L13.7 118.0L17.5 118.0L21.2 118.0L24.9 118.0L28.7 118.0L32.4 118.0L36.1 118.0L39.9 117.9L43.6 117.7L47.3 117.2L51.1 116.1L54.8 114.4L58.5 112.0L62.3 108.8L66.0 105.2L69.7 101.2L73.5 97.3L77.2 93.8L80.9 90.9L84.7 88.7L88.4 87.2L92.1 86.4L95.9 86.2L99.6 86.5L103.3 87.1L107.1 87.9L110.8 88.8L114.5 89.8L118.3 90.8L122.0 91.7L125.7 92.7L129.5 93.6L133.2 94.5L136.9 95.4L140.7 96.4L144.4 97.5L148.1 98.7L151.9 100.0L155.6 101.4L159.3 102.8L163.1 104.3L166.8 105.8L170.5 107.2L174.3 108.4L178.0 109.6L181.7 110.6L185.5 111.5L189.2 112.3L192.9 113.0L196.7 113.5L200.4 114.0L204.1 114.4L207.9 114.7L211.6 115.0L215.3 115.3L219.1 115.5L222.8 115.7L226.5 115.9L230.3 116.1L234.0 116.3L237.7 116.5L241.5 116.6L245.2 116.8L248.9 116.9L252.7 117.1L256.4 117.2L260.1 117.3L263.9 117.4L267.6 117.5L271.3 117.6L275.1 117.6L278.8 117.7L282.5 117.7L286.3 117.7L290.0 117.8" stroke="var(--soft)" stroke-dasharray="5 5"/><path d="M10.0 118.0L13.7 118.0L17.5 118.0L21.2 115.6L24.9 95.2L28.7 56.4L32.4 28.0L36.1 24.0L39.9 37.6L43.6 57.3L47.3 75.5L51.1 89.1L54.8 97.7L58.5 102.0L62.3 103.0L66.0 101.9L69.7 99.4L73.5 96.4L77.2 93.3L80.9 90.6L84.7 88.5L88.4 87.1L92.1 86.4L95.9 86.2L99.6 86.5L103.3 87.1L107.1 87.9L110.8 88.8L114.5 89.8L118.3 90.8L122.0 91.7L125.7 92.7L129.5 93.6L133.2 94.5L136.9 95.4L140.7 96.4L144.4 97.5L148.1 98.7L151.9 100.0L155.6 101.4L159.3 102.8L163.1 104.3L166.8 105.8L170.5 107.2L174.3 108.4L178.0 109.6L181.7 110.6L185.5 111.5L189.2 112.3L192.9 113.0L196.7 113.5L200.4 114.0L204.1 114.4L207.9 114.7L211.6 115.0L215.3 115.3L219.1 115.5L222.8 115.7L226.5 115.9L230.3 116.1L234.0 116.3L237.7 116.5L241.5 116.6L245.2 116.8L248.9 116.9L252.7 117.1L256.4 117.2L260.1 117.3L263.9 117.4L267.6 117.5L271.3 117.6L275.1 117.6L278.8 117.7L282.5 117.7L286.3 117.7L290.0 117.8" stroke="var(--blue)"/></g></svg></div><div class="body"><h3>tracer-returns</h3><p>Does a second flow path between wells earn its extra parameters?</p><small>Python, SciPy</small></div></a>
+<a class="p" href="https://github.com/dr-shalonmbeta/radial-fv-verify"><div class="fig"><svg viewBox="0 0 300 130" role="img" aria-label="Rings of equal pressure around a well, closer together near it."><g fill="none" stroke="var(--blue)" stroke-width="2"><circle cx="150" cy="65" r="12"/><circle cx="150" cy="65" r="19"/><circle cx="150" cy="65" r="30"/><circle cx="150" cy="65" r="48"/><circle cx="150" cy="65" r="77" opacity=".75"/><circle cx="150" cy="65" r="123" opacity=".5"/></g><circle cx="150" cy="65" r="6" fill="var(--gold)"/></svg></div><div class="body"><h3>radial-fv-verify</h3><p>Does a flow solver match the exact answer, even where rock changes suddenly?</p><small>C++17</small></div></a>
+<a class="p" href="https://github.com/dr-shalonmbeta/seasonal-verify"><div class="fig"><svg viewBox="0 0 300 130" role="img" aria-label="With data leakage, noise appears to have skill of plus 0.097. Without leakage it scores minus 0.131."><path d="M30 56H270" stroke="var(--line)" stroke-width="2"/><rect x="70" y="24" width="56" height="32" rx="5" fill="var(--gold)"/><rect x="174" y="56" width="56" height="43" rx="5" fill="var(--blue)"/><text class="v" x="98" y="17" text-anchor="middle">+0.097</text><text class="v" x="202" y="118" text-anchor="middle">−0.131</text><text x="98" y="76" text-anchor="middle">leaky</text><text x="202" y="48" text-anchor="middle">honest</text></svg></div><div class="body"><h3>seasonal-verify</h3><p>How much forecast skill is only data leakage? Pure noise looks skilful until it is tested honestly.</p><small>Python, NumPy</small></div></a>
+</div><p class="note">Independent demonstration projects using synthetic data, developed with AI tools.</p></div></section>
 
-<section id="experience" class="wrap"><div class="top"><h2>Experience</h2></div><ul class="time">
-<li><span>2026 to present</span><div><h3>Lecturer</h3><p class="org">University of Nairobi</p><p>Teaches in the Department of Physics, pairing analytical derivations with numerical laboratory work.</p></div></li>
-<li><span>2023 to 2025</span><div><h3>Senior Reservoir Modelling Scientist</h3><p class="org">KenGen</p><p>Interpreted pressure, temperature and tracer records to assess connections between geothermal wells. Part-time through 2024.</p></div></li>
-<li><span>2021 to 2023</span><div><h3>Computational Physics Consultant</h3><p class="org">SLB</p><p>Built simplified heat and fluid transport models to test geothermal reservoir simulations. Remote, part-time.</p></div></li>
-<li><span>2019 to 2020</span><div><h3>Climate Data Scientist</h3><p class="org">IGAD Climate Prediction and Applications Centre</p><p>Evaluated seasonal rainfall forecasts across East Africa against observations.</p></div></li>
-<li><span>2016 to 2018</span><div><h3>Geothermal Data Analyst</h3><p class="org">Geothermal Development Company</p><p>Processed well logs, reconciled depth references and flagged sensor drift.</p></div></li>
+<section id="experience"><div class="wrap"><div class="top"><h2>Experience</h2><p>From well logs to the lecture room.</p></div><ul class="time">
+<li class="now"><p class="when">2026 to present</p><div class="card"><h3>Lecturer</h3><p class="org">Department of Physics, University of Nairobi</p><ul><li>Teaches mathematical methods, statistical physics and computational physics.</li><li>Supervises undergraduate projects and reviews whether the code supports the conclusions.</li><li>Prepares examinations and laboratory notebooks for independent study.</li></ul></div></li>
+<li><p class="when">2023 to 2025</p><div class="card"><h3>Senior Reservoir Modelling Scientist</h3><p class="org">KenGen, part-time through 2024</p><ul><li>Interpreted pressure, temperature and tracer records to assess connections between wells.</li><li>Compared recharge scenarios and reported the range consistent with monitoring data.</li><li>Built repeatable checks for timestamp errors, inconsistent units and data gaps.</li></ul></div></li>
+<li><p class="when">2021 to 2023</p><div class="card"><h3>Computational Physics Consultant</h3><p class="org">SLB, remote and part-time</p><ul><li>Built simplified heat and fluid transport models to test reservoir simulations.</li><li>Compared numerical solutions with analytical benchmarks for flow and conduction.</li></ul></div></li>
+<li><p class="when">2019 to 2020</p><div class="card"><h3>Climate Data Scientist</h3><p class="org">IGAD Climate Prediction and Applications Centre</p><ul><li>Evaluated seasonal rainfall forecasts across East Africa against observations.</li><li>Mapped where sparse station coverage limited confidence in the comparison.</li></ul></div></li>
+<li><p class="when">2016 to 2018</p><div class="card"><h3>Geothermal Data Analyst</h3><p class="org">Geothermal Development Company</p><ul><li>Processed well logs, reconciled depth references and flagged sensor drift.</li><li>Showed how the length of observation affected formation temperature estimates.</li></ul></div></li>
 </ul>
-<h3 class="sub">Education</h3><ul class="three">
-<li><h3>PhD, Mathematical Physics</h3><p>University of Edinburgh, 2021 to 2024</p></li><li><h3>MSc, Applied Mathematics</h3><p>Kenyatta University, 2016 to 2018</p></li><li><h3>BSc, Physics</h3><p>University of Nairobi, 2011 to 2014</p></li></ul></section>
+<h3 class="sub">Education</h3><ul class="edu">
+<li class="card phd"><h3>PhD in Mathematical Physics</h3><p>University of Edinburgh, 2021 to 2024</p><p>Thesis: Finite-Time Effects and Anomalous Diffusion in Disordered Media</p></li>
+<li class="card"><h3>MSc in Applied Mathematics</h3><p>Kenyatta University, 2016 to 2018</p></li>
+<li class="card"><h3>BSc in Physics</h3><p>University of Nairobi, 2011 to 2014</p></li></ul></div></section>
 
-<section id="skills" class="wrap"><div class="top"><h2>Skills</h2></div><div class="sk">
-<div><h3>Programming</h3><ul><li>Python</li><li>Julia</li><li>C++</li><li>Fortran</li><li>MATLAB</li><li>Mathematica</li><li>Bash</li><li>Git</li></ul></div>
-<div><h3>Parallel computing</h3><ul><li>MPI</li><li>OpenMP</li><li>CUDA Python</li><li>Numba</li><li>Slurm</li></ul></div>
-<div><h3>Physics and mathematics</h3><ul><li>Transport equations</li><li>Random walks</li><li>Statistical mechanics</li><li>Differential equations</li><li>Green functions</li></ul></div>
-<div><h3>Numerical methods</h3><ul><li>Finite volumes</li><li>Finite differences</li><li>Spectral methods</li><li>Implicit time integration</li><li>Sparse solvers</li></ul></div>
-<div><h3>Statistics</h3><ul><li>Bayesian inference</li><li>Markov chain Monte Carlo</li><li>Bootstrap</li><li>Sensitivity analysis</li></ul></div>
-<div><h3>Earth and energy data</h3><ul><li>xarray</li><li>NetCDF</li><li>QGIS</li><li>ParaView</li><li>Well tests</li><li>Tracer transport</li></ul></div>
-<div><h3>AI evaluation</h3><ul><li>Reference solvers</li><li>Symbolic equivalence</li><li>Convergence tests</li><li>pytest</li></ul></div>
-<div><h3>Languages</h3><ul><li>English</li><li>Kiswahili</li></ul></div>
-</div></section>
+<section id="skills" class="band"><div class="wrap"><div class="top"><h2>Skills, and where I use them</h2></div><div class="sk">
+<div class="card w6"><h3>Programming</h3><dl class="lang">
+<div><dt>Python</dt><dd>Teaching, reservoir data checks, forecast scoring, and five of the six projects</dd></div>
+<div><dt>C++ and Fortran</dt><dd>Heat and fluid transport models at SLB, and the radial-fv-verify solver in C++</dd></div>
+<div><dt>Julia</dt><dd>Random walk simulations for my PhD</dd></div>
+<div><dt>MATLAB</dt><dd>Well temperature and pressure logs at the Geothermal Development Company</dd></div></dl></div>
+<div class="card w3"><h3>Physics and mathematics</h3><ul><li>Transport equations</li><li>Random walks</li><li>Statistical mechanics</li><li>Differential equations</li><li>Green functions</li><li>Dimensional analysis</li></ul></div>
+<div class="card w3"><h3>Numerical methods</h3><ul><li>Finite volumes</li><li>Finite differences</li><li>Spectral methods</li><li>Implicit time integration</li><li>Sparse solvers</li></ul></div>
+<div class="card"><h3>Parallel computing</h3><ul><li>MPI</li><li>OpenMP</li><li>CUDA Python</li><li>Numba</li><li>Slurm</li></ul></div>
+<div class="card"><h3>Statistics</h3><ul><li>Bayesian inference</li><li>MCMC</li><li>Bootstrap</li><li>Sensitivity analysis</li></ul></div>
+<div class="card"><h3>Earth and energy data</h3><ul><li>xarray</li><li>NetCDF</li><li>QGIS</li><li>ParaView</li><li>Tracer transport</li></ul></div>
+<div class="card w3"><h3>AI evaluation</h3><ul><li>Reference solvers</li><li>Symbolic equivalence</li><li>Convergence tests</li><li>pytest</li></ul></div>
+<div class="card w3"><h3>Languages</h3><ul><li>English</li><li>Kiswahili</li></ul></div>
+</div></div></section>
 
-<section id="certifications" class="wrap"><div class="top"><h2>Certifications</h2></div><ul class="cert">
-<li><h3>Accelerated Computing with CUDA Python</h3><span>2026</span><p>NVIDIA Deep Learning Institute</p></li>
-<li><h3>Machine Learning Specialization</h3><span>2024</span><p>DeepLearning.AI and Stanford Online</p></li>
-<li><h3>Certified Associate Python Programmer</h3><span>2020</span><p>PCAP, Python Institute</p></li>
-<li><h3>MATLAB Onramp</h3><span>2018</span><p>MathWorks</p></li></ul>
-<div class="more"><div><h3>Workshops</h3><p>Parallel Programming with MPI (2023), Numerical Methods for PDEs (2021), Scientific Data Analysis with Python (2020), Probabilistic Forecast Verification (2019)</p></div><div><h3>Memberships</h3><p>International Association of Mathematical Physics (2024), Society for Industrial and Applied Mathematics (2018)</p></div></div></section>
+<section id="certifications"><div class="wrap"><div class="top"><h2>Certifications</h2></div><ul class="cert">
+<li class="card"><span>2026</span><h3>Fundamentals of Accelerated Computing with CUDA Python</h3><p>NVIDIA Deep Learning Institute</p></li>
+<li class="card"><span>2024</span><h3>Machine Learning Specialization</h3><p>DeepLearning.AI and Stanford Online</p></li>
+<li class="card"><span>2020</span><h3>PCAP, Certified Associate Python Programmer</h3><p>Python Institute</p></li>
+<li class="card"><span>2018</span><h3>MATLAB Onramp</h3><p>MathWorks</p></li></ul>
+<div class="more"><div><h3>Workshops</h3><ul><li>Parallel Programming with MPI<span>2023</span></li><li>Numerical Methods for Partial Differential Equations<span>2021</span></li><li>Scientific Data Analysis with Python<span>2020</span></li><li>Probabilistic Forecast Verification<span>2019</span></li></ul></div><div><h3>Memberships</h3><ul><li>International Association of Mathematical Physics<span>2024</span></li><li>Society for Industrial and Applied Mathematics<span>2018</span></li></ul></div></div></div></section>
 
-<section id="contact" class="wrap end"><h2>Find me on GitHub</h2><p>Read the code, follow new work, or open an issue on a project to ask a question.</p><div class="act"><a class="btn main" href="https://github.com/dr-shalonmbeta">Open GitHub</a></div></section>
+<section id="contact" style="padding-top:0"><div class="wrap"><div class="end"><div><h2>Let’s talk physics</h2><p>Read the code, follow new work, or open an issue on a project to ask a question.</p></div>
+<ul class="ways">
+<li><a href="https://github.com/dr-shalonmbeta"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.23.48-2.7-.95-2.7-.95-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg><div><strong>GitHub</strong><span>dr-shalonmbeta</span></div><b>Open</b></a></li>
+</ul></div></div></section>
 </main>
 <footer><div class="wrap">© 2026 Shalon Mbeta</div></footer>
 <script>
@@ -233,6 +307,15 @@ function start(){colours();setup();for(let i=0;i<220;i++)step();paint();run()}
 start();let rw=innerWidth,to;addEventListener("resize",()=>{if(innerWidth==rw)return;rw=innerWidth;clearTimeout(to);to=setTimeout(start,150)});
 new IntersectionObserver(e=>{seen=e[0].isIntersecting;run()}).observe(cv);document.addEventListener("visibilitychange",run);
 const hero=document.querySelector(".hero");hero.addEventListener("pointermove",e=>{if(e.pointerType!="mouse")return;const r=cv.getBoundingClientRect();mouse={x:e.clientX-r.left,y:e.clientY-r.top,R:46}});hero.addEventListener("pointerleave",()=>mouse=null);
+// Research slider
+const DA=[[1.333, 0.701, 0.683, 0.719], [1.5, 0.676, 0.658, 0.694], [1.667, 0.659, 0.64, 0.677], [1.833, 0.635, 0.616, 0.656], [2, 0.618, 0.598, 0.636], [2.167, 0.611, 0.594, 0.63], [2.333, 0.595, 0.578, 0.615], [2.5, 0.588, 0.571, 0.606], [2.667, 0.588, 0.568, 0.607], [2.833, 0.597, 0.578, 0.617], [3, 0.603, 0.586, 0.622], [3.167, 0.607, 0.59, 0.625], [3.333, 0.61, 0.591, 0.628], [3.5, 0.607, 0.588, 0.628], [3.667, 0.612, 0.595, 0.629], [3.833, 0.613, 0.595, 0.632], [4, 0.615, 0.594, 0.634], [4.167, 0.607, 0.589, 0.626], [4.333, 0.591, 0.573, 0.609], [4.5, 0.589, 0.569, 0.606], [4.667, 0.594, 0.575, 0.613], [4.833, 0.595, 0.576, 0.613], [5, 0.586, 0.569, 0.602], [5.167, 0.58, 0.565, 0.597], [5.333, 0.586, 0.568, 0.602], [5.5, 0.597, 0.581, 0.613], [5.667, 0.593, 0.577, 0.609]],DB=[[1.333, 0.705, 0.687, 0.723], [1.5, 0.684, 0.666, 0.702], [1.667, 0.667, 0.646, 0.685], [1.833, 0.647, 0.629, 0.667], [2, 0.635, 0.616, 0.653], [2.167, 0.627, 0.609, 0.645], [2.333, 0.618, 0.6, 0.637], [2.5, 0.614, 0.597, 0.634], [2.667, 0.624, 0.606, 0.645], [2.833, 0.645, 0.627, 0.665], [3, 0.666, 0.647, 0.684], [3.167, 0.695, 0.676, 0.712], [3.333, 0.715, 0.696, 0.734], [3.5, 0.746, 0.726, 0.765], [3.667, 0.786, 0.768, 0.803], [3.833, 0.83, 0.811, 0.847], [4, 0.878, 0.859, 0.896], [4.167, 0.909, 0.891, 0.925], [4.333, 0.928, 0.911, 0.946], [4.5, 0.93, 0.914, 0.946], [4.667, 0.942, 0.925, 0.958], [4.833, 0.962, 0.946, 0.981], [5, 0.982, 0.966, 0.999], [5.167, 0.997, 0.981, 1.013], [5.333, 0.999, 0.984, 1.016], [5.5, 0.997, 0.983, 1.015], [5.667, 1.002, 0.987, 1.019]],NS="slide";let PW=600,PH=330;const PX=v=>42+(v-1.333)/4.334*(PW-52),PY=v=>PH-40-(v-.5)/.55*(PH-58),pl=(d,k)=>d.map((p,i)=>(i?"L":"M")+PX(p[0]).toFixed(1)+" "+PY(p[k]).toFixed(1)).join("");
+function axes(){PW=Math.max(260,Math.round($("plot").getBoundingClientRect().width));PH=PW<520?250:350;$("plot").setAttribute("viewBox",`0 0 ${PW} ${PH}`);let g="";
+ for(const v of[.6,.8,1])g+=`<line x1="42" x2="${PW-10}" y1="${PY(v)}" y2="${PY(v)}" stroke="var(--line)"/><text x="30" y="${PY(v)+5}" text-anchor="end">${v.toFixed(1)}</text>`;
+ for(const[v,t]of[[2,"100"],[3,"1,000"],[4,"10,000"],[5,"100,000"]])g+=`<text x="${PX(v)}" y="${PH-10}" text-anchor="middle">${t}</text>`;$("axes").innerHTML=g;draw()}
+function draw(){const n=+$(NS).value;$(NS).style.setProperty("--at",(n-1)/25*100+"%");for(const[d,s]of[[DA,"A"],[DB,"B"]]){const p=d.slice(0,n+1),e=p[n];$("line"+s).setAttribute("d",pl(p,1));$("band"+s).setAttribute("d",pl(p,3)+pl([...p].reverse(),2).replace("M","L")+"Z");$("dot"+s).setAttribute("cx",PX(e[0]));$("dot"+s).setAttribute("cy",PY(e[1]))}
+ $("time").textContent=Number((10**DA[n][0]).toPrecision(2)).toLocaleString("en");$(NS).setAttribute("aria-valuetext",$("time").textContent+" time units");
+ $("verdict").textContent=DA[n][3]>=DB[n][2]?"Both look equally unusual. The data can’t tell them apart yet.":DB[n][1]<.95?"They are separating, but gold has not settled yet.":"Gold is ordinary diffusion after all. We just needed to keep watching."}
+$(NS).addEventListener("input",draw);axes();addEventListener("resize",axes);
 // Theme
 const btn=$("theme"),meta=document.querySelector("meta[name=theme-color]"),lab=()=>{const d=root.dataset.theme=="dark";btn.setAttribute("aria-label","Switch to "+(d?"light":"dark")+" theme");meta.content=d?"#0c111c":"#fbfcfe"};lab();
 btn.onclick=()=>{root.dataset.theme=root.dataset.theme=="dark"?"light":"dark";lab();try{localStorage.setItem("theme",root.dataset.theme)}catch(e){}colours();paint()};
